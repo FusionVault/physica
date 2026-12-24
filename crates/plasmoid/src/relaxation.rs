@@ -80,7 +80,7 @@ pub fn lundquist(length: f64, n: f64, te: f64, b: f64, ln_lambda: f64, a: f64) -
 
 /// Sweet–Parker reconnection rate `S^(−1/2)` (inflow over Alfvén speed).
 pub fn sweet_parker_rate(s: f64) -> f64 {
-    s.powf(-0.5)
+    1.0 / s.sqrt()
 }
 
 /// The fast reconnection rate once the sheet breaks into plasmoids (S above ~10⁴), independent
