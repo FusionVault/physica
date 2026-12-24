@@ -118,7 +118,8 @@ pub fn plasma_index(n_e: f64, f: f64) -> Option<f64> {
 /// Spectral shape of a first-order phase transition's sound waves, `S(x) = x³[7/(4 + 3x²)]^(7/2)`,
 /// with x = f/f_peak (Review 2025 Eq. 101). S(1) = 1.
 pub fn phase_transition_shape(x: f64) -> f64 {
-    x.powi(3) * (7.0 / (4.0 + 3.0 * x * x)).powf(3.5)
+    let w = 7.0 / (4.0 + 3.0 * x * x);
+    x.powi(3) * (w * w * w * w.sqrt())
 }
 
 /// How far a result is from being a real measurement.

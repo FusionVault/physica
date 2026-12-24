@@ -59,7 +59,8 @@ pub fn energy_flux_coefficients(l: u32) -> (f64, f64) {
 /// `(1 + 73e²/24 + 37e⁴/96)/(1 − e²)^(7/2)`.
 pub fn peters_enhancement(e: f64) -> f64 {
     let e2 = e * e;
-    (1.0 + 73.0 / 24.0 * e2 + 37.0 / 96.0 * e2 * e2) / (1.0 - e2).powf(3.5)
+    let w = 1.0 - e2;
+    (1.0 + 73.0 / 24.0 * e2 + 37.0 / 96.0 * e2 * e2) / (w * w * w * w.sqrt())
 }
 
 /// Orbital-period derivative (dimensionless, s/s) of a binary of masses `mp` and `mc` (kg),
